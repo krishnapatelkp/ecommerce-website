@@ -24,7 +24,7 @@ export default function App() {
   const fetchProducts = async () => {
     try {
       const res = await fetch(API_URL + "/products");
-      setProducts(await res.json());
+      const d = await res.json(); if (Array.isArray(d)) setProducts(d); else setError(d.error || "Failed to load products");
     } catch (err) {
       setError("Cannot connect to backend.");
     }
@@ -34,7 +34,7 @@ export default function App() {
     if (!token) return;
     const res = await fetch(API_URL + "/orders", { headers });
     if (res.status === 401) return handleLogout();
-    setOrders(await res.json());
+    const d = await res.json(); if (Array.isArray(d)) setOrders(d);
   };
 
   useEffect(() => { fetchProducts(); }, []);
