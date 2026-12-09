@@ -120,7 +120,7 @@ export default function App() {
 
   return el("div", { style: styles.page },
     el("header", { style: styles.navbar },
-      el("h2", { style: { margin: 0, cursor: "pointer" }, onClick: () => setActiveTab("store") }, "ShopSwift"),
+      el("h2", { style: { margin: 0, cursor: "pointer", color: "#ffffff" }, onClick: () => setActiveTab("store") }, "ShopSwift"),
       el("div", { style: { display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" } },
         el("button", { style: activeTab === "store" ? styles.navActive : styles.navBtn, onClick: () => setActiveTab("store") }, "Storefront"),
         el("button", { style: activeTab === "cart" ? styles.navActive : styles.navBtn, onClick: () => setActiveTab("cart") }, "Cart (" + cartCount + ")"),
