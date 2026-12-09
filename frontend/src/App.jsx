@@ -2,6 +2,14 @@ import React, { useState, useEffect } from "react";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const el = React.createElement;
+const getImg = (p) => {
+  if (p.image_url && p.image_url.length > 25) return p.image_url;
+  const colors = { Apparel: "1e3a8a", Outerwear: "0f172a", Footwear: "065f46", Electronics: "4c1d95" };
+  const bg = colors[p.category] || "1e293b";
+  const svg = "<svg xmlns=\"http://w3.org\" width=\"400\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#" + bg + "\"/><text x=\"50%\" y=\"46%\" fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"bold\" text-anchor=\"middle\">" + p.name.replace(/&/g, "and") + "</text><text x=\"50%\" y=\"60%\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\">" + p.category + "</text></svg>";
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+};
+
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem("shop_token") || "");
@@ -143,7 +151,7 @@ export default function App() {
         ),
         el("div", { style: styles.prodGrid },
           filteredProducts.map((p) => el("div", { key: p.id, style: styles.prodCard },
-            p.image_url && el("img", { src: p.image_url, alt: p.name, style: styles.prodImg }),
+            el("img", { src: getImg(p), alt: p.name, style: styles.prodImg }),
             el("div", { style: { padding: 16, display: "flex", flexDirection: "column", flex: 1 } },
               el("span", { style: styles.catBadge }, p.category),
               el("h3", { style: { margin: "8px 0 4px", fontSize: 17 } }, p.name),
