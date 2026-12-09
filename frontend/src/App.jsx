@@ -2,12 +2,15 @@ import React, { useState, useEffect } from "react";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const el = React.createElement;
-const getImg = (p) => {
-  if (p.image_url && p.image_url.length > 25) return p.image_url;
-  const colors = { Apparel: "1e3a8a", Outerwear: "0f172a", Footwear: "065f46", Electronics: "4c1d95" };
-  const bg = colors[p.category] || "1e293b";
-  const svg = "<svg xmlns=\"http://w3.org\" width=\"400\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#" + bg + "\"/><text x=\"50%\" y=\"46%\" fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"bold\" text-anchor=\"middle\">" + p.name.replace(/&/g, "and") + "</text><text x=\"50%\" y=\"60%\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\">" + p.category + "</text></svg>";
-  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+const renderBanner = (p) => {
+  const bgMap = { Apparel: "linear-gradient(135deg, #1e3a8a, #3b82f6)", Outerwear: "linear-gradient(135deg, #0f172a, #334155)", Footwear: "linear-gradient(135deg, #065f46, #10b981)", Electronics: "linear-gradient(135deg, #4c1d95, #8b5cf6)" };
+  if (p.image_url && p.image_url.length > 35 && !p.image_url.includes("unsplash") && !p.image_url.includes("placehold")) {
+    return el("img", { src: p.image_url, alt: p.name, style: styles.prodImg });
+  }
+  return el("div", { style: { height: 170, background: bgMap[p.category] || "linear-gradient(135deg, #1e293b, #475569)", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", padding: 16, textAlign: "center" } },
+    el("span", { style: { fontSize: 11, textTransform: "uppercase", letterSpacing: 1.5, opacity: 0.85, marginBottom: 6 } }, p.category),
+    el("strong", { style: { fontSize: 18, lineHeight: 1.3 } }, p.name)
+  );
 };
 
 
@@ -151,7 +154,7 @@ export default function App() {
         ),
         el("div", { style: styles.prodGrid },
           filteredProducts.map((p) => el("div", { key: p.id, style: styles.prodCard },
-            el("img", { src: getImg(p), alt: p.name, style: styles.prodImg }),
+            renderBanner(p),
             el("div", { style: { padding: 16, display: "flex", flexDirection: "column", flex: 1 } },
               el("span", { style: styles.catBadge }, p.category),
               el("h3", { style: { margin: "8px 0 4px", fontSize: 17 } }, p.name),
